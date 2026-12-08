@@ -1,0 +1,33 @@
+# This rule is not used by the project upgradewatch itself.
+# It is provided to allow the cluster admin to help manage permissions for users.
+#
+# Grants permissions to create, update, and delete resources within the ops.upgradewatch.donovanlowkene.com.
+# This role is intended for users who need to manage these resources
+# but should not control RBAC or manage permissions for others.
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: upgradewatch
+    app.kubernetes.io/managed-by: kustomize
+  name: upgradewatch-editor-role
+rules:
+- apiGroups:
+  - ops.upgradewatch.donovanlowkene.com
+  resources:
+  - upgradewatches
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - ops.upgradewatch.donovanlowkene.com
+  resources:
+  - upgradewatches/status
+  verbs:
+  - get

@@ -1,0 +1,9 @@
+apiVersion: ops.upgradewatch.donovanlowkene.com/v1alpha1
+kind: UpgradeWatch
+metadata:
+  labels:
+    app.kubernetes.io/name: upgradewatch
+    app.kubernetes.io/managed-by: kustomize
+  name: upgradewatch-sample
+spec:
+  # TODO(user): Add fields here
